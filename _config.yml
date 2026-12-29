@@ -1,0 +1,9 @@
+title: P&A
+url: "https://scorpochabro-solo.github.io"
+baseurl: "/travel-hearts"
+exclude:
+  - README.md
+  - tests
+  - node_modules
+  - package.json
+  - package-lock.json
