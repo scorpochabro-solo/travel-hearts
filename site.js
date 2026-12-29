@@ -249,11 +249,21 @@ async function setupGallery() {
 
   const grid = $('#gallery');
   const filters = $$('[data-filter]');
+  // A slow catalogue can change the destination halfway through a native anchor scroll.
+  const pending = new AbortController();
+  const listener = { signal: pending.signal, passive: true };
+  let destination = location.hash;
+  window.addEventListener('hashchange', () => { destination = location.hash; }, listener);
+  for (const event of ['wheel', 'touchmove', 'pointerdown', 'keydown']) {
+    window.addEventListener(event, () => { destination = ''; }, listener);
+  }
   let collection = [];
   try {
     collection = await loadWork();
   } catch {
     $('#gallery-intro').textContent = 'Portfolio temporarily unavailable. Showing an AI-generated moodboard.';
+  } finally {
+    pending.abort();
   }
   if (!collection.length) {
     collection = moodboard;
@@ -273,6 +283,9 @@ async function setupGallery() {
   });
   $('.gallery-controls').hidden = false;
   render('all');
+  if (destination === '#collaborate' || destination === '#contact') {
+    $(destination).scrollIntoView();
+  }
 }
 
 setupGallery();
