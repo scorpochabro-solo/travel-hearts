@@ -50,12 +50,9 @@
           <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/coast-tall.webp">
           <img src="assets/images/lido.webp" alt="" width="1672" height="941" fetchpriority="high">
         </picture>
-        <picture class="scene">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/friends-tall.webp">
-          <img src="assets/images/friends.webp" alt="" width="1672" height="941" fetchpriority="low">
-        </picture>
+        <picture class="scene sea"><img src="portfolio/lifestyle/03-Time-on-deck.webp" alt="" width="853" height="1280" fetchpriority="low" data-fallback="friends"></picture>
         <picture class="scene"><img src="assets/images/room.webp" alt="" width="1672" height="941" fetchpriority="low"></picture>
-        <picture class="scene"><img src="assets/images/terrace.webp" alt="" width="1672" height="941" fetchpriority="low"></picture>
+        <picture class="scene road"><img src="portfolio/travel/01-A-stop-above-the-bay.webp" alt="" width="1280" height="853" fetchpriority="low" data-fallback="terrace"></picture>
       </div>
       <div class="hero-inner wrap">
         <div class="hero-copy">
@@ -85,7 +82,7 @@
           <img src="assets/images/duo.webp" width="720" height="1280" loading="lazy" alt="Polina and Anna together on a Portuguese street">
           <span class="circle enlarge" aria-hidden="true"><span class="icon plus"></span></span>
         </button>
-        <img class="inset" src="assets/images/capture.webp" width="860" height="1075" alt="A creator filming the coastal view from a balcony" loading="lazy">
+        <img class="inset" src="portfolio/travel/08-Above-the-rooftops.webp" width="1024" height="1536" alt="A traveller holding her straw hat above red tiled roofs and green hills" loading="lazy" data-fallback="capture">
         <figcaption>Polina &amp; Anna <span>Portugal</span></figcaption>
       </figure>
       <div class="duo-copy">
@@ -114,12 +111,12 @@
             <p>From boutique properties to luxury and all-inclusive resorts.</p>
           </article>
           <article>
-            <div class="frame"><img src="assets/images/village.webp" alt="An old cobbled street framed by bougainvillea, leading down to the sea" width="1122" height="1402" loading="lazy"></div>
+            <div class="frame"><img src="portfolio/lifestyle/03-Time-on-deck.webp" alt="A guest in a red swimsuit looks out over still water from the deck of a yacht" width="853" height="1280" loading="lazy" data-fallback="village"></div>
             <h3>Travel &amp; Destinations</h3>
-            <p>Destinations, travel experiences and tourism brands.</p>
+            <p>Tourism boards, tour operators, car rental companies and yacht charter brands.</p>
           </article>
           <article>
-            <div class="frame"><img src="assets/images/lunch.webp" alt="Two friends talking over breakfast in a hotel conservatory" width="1536" height="1024" loading="lazy"></div>
+            <div class="frame"><img src="portfolio/hospitality/10-On-the-roof-terrace.webp" alt="A diner smiles on a sunny rooftop terrace framed by palms" width="853" height="1280" loading="lazy" data-fallback="lunch"></div>
             <h3>Lifestyle &amp; Hospitality</h3>
             <p>Restaurants, wellness spaces and brands connected to the art of living well.</p>
           </article>
@@ -137,9 +134,9 @@
       </div>
       <div class="service-body">
         <div class="service-visual frame">
-          <img src="assets/images/friends.webp" width="1672" height="941" loading="lazy" alt="One guest taking a candid photograph of a friend by the hotel pool">
-          <img src="assets/images/breakfast.webp" width="1122" height="1402" loading="lazy" alt="A hand reaching for a pastel de nata in the morning sun" hidden>
-          <img src="assets/images/swim.webp" width="1122" height="1402" loading="lazy" alt="A swimmer crossing a sunlit turquoise pool" hidden>
+          <img src="portfolio/lifestyle/11-With-the-top-down.webp" width="853" height="1280" loading="lazy" alt="A woman in red laughing through the open roof of a convertible" data-fallback="friends">
+          <img src="portfolio/travel/02-Under-the-arch.webp" width="853" height="1280" loading="lazy" alt="A stone arch frames a woman in white beside a green door" data-fallback="breakfast" hidden>
+          <img src="portfolio/lifestyle/09-Strawberries-at-sea.webp" width="853" height="1280" loading="lazy" alt="A woman eating a strawberry on the bow of a sailing yacht" data-fallback="swim" hidden>
         </div>
         <div>
           <details name="services" open>
@@ -239,7 +236,7 @@
       <div class="wrap">
         <p class="label">Portfolio</p>
         <h2 id="portfolio-title">Places. Moments. <em>Feelings.</em></h2>
-        <p class="description">A collection of visual stories inspired by travel, hospitality and the beauty of everyday experiences.</p>
+        <p class="description">A table above the rooftops, a stop along the coast, a quiet hour on deck. Travel stories from our camera roll.</p>
         <div class="gallery-controls" role="group" aria-label="Filter portfolio" hidden>
           <button type="button" aria-pressed="true" data-filter="all">All</button>
           <button type="button" aria-pressed="false" data-filter="hospitality">Hospitality</button>
@@ -248,15 +245,14 @@
           <button type="button" aria-pressed="false" data-filter="photography">Photography</button>
           <button type="button" aria-pressed="false" data-filter="video">Video</button>
         </div>
-        <p class="disclosure" id="gallery-intro" hidden>Creative moodboard · AI-generated imagery and concept edits</p>
+        <p class="disclosure" id="gallery-intro" role="status" hidden></p>
         <p class="visually-hidden" id="result-count" role="status"></p>
         <div id="gallery" class="gallery"></div>
         <noscript>
-          <p class="disclosure">Creative moodboard · AI-generated imagery</p>
           <div class="columns">
-            <img src="assets/images/hotel.webp" alt="A guest arriving at a hotel">
-            <img src="assets/images/breakfast.webp" alt="Breakfast in the courtyard">
-            <img src="assets/images/swim.webp" alt="A morning swim">
+            <img src="portfolio/travel/02-Under-the-arch.webp" alt="A stone arch frames a woman in white beside a green door" loading="lazy">
+            <img src="portfolio/hospitality/10-On-the-roof-terrace.webp" alt="A diner smiles on a sunny rooftop terrace framed by palms" loading="lazy">
+            <img src="portfolio/lifestyle/03-Time-on-deck.webp" alt="A guest in a red swimsuit looks out over still water from the deck of a yacht" loading="lazy">
           </div>
         </noscript>
       </div>

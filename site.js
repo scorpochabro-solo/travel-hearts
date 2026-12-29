@@ -21,7 +21,7 @@ function wireSwipe(element, move) {
 
 function setupCover() {
   const covers = $$('.scene');
-  const descriptions = ['Striped parasols by the ocean', 'Friends by a hotel pool', 'A bedroom with a sea view', 'Drinks on a cliffside terrace'];
+  const descriptions = ['Striped parasols by the ocean', 'On deck overlooking a bay', 'A bedroom with a sea view', 'A coastal drive in a white convertible'];
   const controls = $('.slider-controls');
   let current = 0;
   function change(step) {
@@ -75,6 +75,16 @@ function setupMenu() {
 setupCover();
 setupMenu();
 
+// Keep editorial sections usable if a featured file is removed from the portfolio.
+for (const image of $$('img[data-fallback]')) {
+  const useFallback = () => {
+    image.alt = '';
+    image.src = 'assets/images/' + image.dataset.fallback + '.webp';
+  };
+  if (image.complete && !image.naturalWidth) useFallback();
+  else image.addEventListener('error', useFallback, { once: true });
+}
+
 const team = [
   { src: 'assets/images/duo.webp', title: 'Olá from Portugal!', alt: 'Polina and Anna together on a Portuguese street' },
   { src: 'assets/images/walk.webp', title: 'Winter walks', alt: 'The two creators in matching coats and knit hats' },
@@ -90,23 +100,27 @@ $$('.services details').forEach((panel, index) => {
   });
 });
 
-const moodboard = [
-  ['friends', 'hospitality', 'Poolside', 'A guest photographs a friend by a hotel swimming pool', '86% center'],
-  ['village', 'travel', 'A street by the sea', 'A Portuguese street shaded by bougainvillea'],
-  ['breakfast', 'lifestyle', 'First coffee', 'Portuguese custard tarts and an espresso in a sunny courtyard'],
-  ['swim', 'lifestyle', 'The morning swim', 'A swimmer in a turquoise pool', 'center', 'morning'],
-  ['room', 'hospitality', 'The view from bed', 'Sea views through the open balcony doors of a hotel room', '81% center'],
-  ['coast', 'travel', 'Down to the sea', 'A woman in a straw hat among striped parasols', '88% center'],
-  ['lunch', 'hospitality', 'Breakfast for two', 'Two friends chatting over coffee in a hotel conservatory', '64% center'],
-  ['terrace', 'lifestyle', 'Golden hour', 'Two drinks on a terrace overlooking the cliffs', '93% center'],
-  ['arrival', 'hospitality', 'Room for two', 'A brass room key in the palm of a guest’s hand', 'center', 'stay'],
-  ['touch', 'lifestyle', 'Water, up close', 'A hand grazing the surface of a pool'],
-  ['hotel', 'hospitality', 'Check-in', 'A guest follows a staircase to the hotel entrance'],
-  ['harbour', 'travel', 'Out on the water', 'A boat leaving a trail of foam along the coastline', 'center', 'coast'],
-].map(([file, category, title, alt, position, film]) => ({
-  src: 'assets/images/' + file + '.webp', category, title, alt, position,
-  video: film ? 'assets/films/' + film + '.mp4' : '', concept: true,
-}));
+// New uploads use their filenames by default. These stories have custom crops and descriptions.
+const featured = {
+  'portfolio/travel/01-A-stop-above-the-bay': { alt: 'A traveller in red beside a white convertible overlooking the bay', position: '50% 77%' },
+  'portfolio/travel/02-Under-the-arch': { alt: 'A stone arch frames a woman in white beside a green door', position: '50% 69%' },
+  'portfolio/lifestyle/03-Time-on-deck': { alt: 'A guest in a red swimsuit looks out over still water from the deck of a yacht', position: '61% 58%' },
+  'portfolio/hospitality/04-A-table-for-two': { alt: 'A guest in a striped top at a pavement café in the old town', position: '40% 72%', edit: 'AI-assisted retouch' },
+  'portfolio/lifestyle/05-A-roadside-pause': { alt: 'A woman in a straw hat stepping out of the car on a wooded road', position: '67% 53%', edit: 'AI-assisted retouch' },
+  'portfolio/hospitality/06-Hammock-with-a-view': { alt: 'A striped hammock between two trees overlooking the river valley', position: '65% 63%' },
+  'portfolio/travel/07-Islands-in-the-bay': { alt: 'Pine-covered islands across a sunlit bay, seen through the branches', position: '50% 55%' },
+  'portfolio/travel/08-Above-the-rooftops': { alt: 'A traveller holding her straw hat above red tiled roofs and green hills', position: '48% 50%', edit: 'AI-assisted retouch' },
+  'portfolio/lifestyle/09-Strawberries-at-sea': { alt: 'A woman eating a strawberry on the bow of a sailing yacht', position: '56% 61%' },
+  'portfolio/hospitality/10-On-the-roof-terrace': { alt: 'A diner smiles on a sunny rooftop terrace framed by palms', position: '47% 53%' },
+  'portfolio/lifestyle/11-With-the-top-down': { alt: 'A woman in red laughing through the open roof of a convertible', position: '50% 62%' },
+  'portfolio/travel/12-The-coastal-road': { alt: 'A road trip from a mountain retreat to the water', position: '50% 60%', edit: 'Photo montage' },
+  'portfolio/hospitality/13-Three-hilltop-cabins': { alt: 'Three timber cabins with green roofs above a misty valley', position: '50% 62%' },
+  'portfolio/travel/14-Along-the-marina': { alt: 'A woman in white walks past a marina below the mountains', position: '57% 76%' },
+  'portfolio/lifestyle/15-From-town-to-tide': { alt: 'A photo diary from the old town to a sailing yacht', position: '50% 52%', edit: 'Photo montage' },
+  'portfolio/travel/16-A-walk-in-Japan': { alt: 'A traveller in a flower-embroidered jacket exploring a narrow lane of wooden houses in Japan', position: '50% 56%' },
+  'portfolio/hospitality/17-Tea-by-the-window': { alt: 'Tea and a warm pastry with ice cream at a café window overlooking the garden', position: '50% 80%' },
+  'portfolio/travel/18-Maple-light': { alt: 'Sunlight through red maple leaves in a quiet park', position: '50% 27%', edit: 'Short film' },
+};
 
 // GitHub Pages builds the file list from the three portfolio folders at publish time.
 function catalogItems(paths) {
@@ -117,7 +131,7 @@ function catalogItems(paths) {
     const [, category, base, ext] = match;
     const id = category + '/' + base;
     const title = base.replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim() || 'Travel story';
-    const item = groups.get(id) || { category: category.toLowerCase(), title, alt: title, base };
+    const item = groups.get(id) || { category: category.toLowerCase(), title, alt: title, base, ...featured['portfolio/' + id] };
     const source = path.slice(1).split('/').map(encodeURIComponent).join('/');
     if (/^(mp4|webm)$/i.test(ext)) item.video = source;
     else if (/^vtt$/i.test(ext)) item.captions = source;
@@ -133,7 +147,10 @@ async function loadWork() {
   const response = await fetch('portfolio/index.json', { signal: AbortSignal.timeout?.(10000) });
   if (!response.ok) throw new Error('Cannot load the portfolio.');
   const raw = await response.text();
-  if (raw.startsWith('---') && ['localhost', '127.0.0.1'].includes(location.hostname)) return [];
+  if (raw.startsWith('---') && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+    return catalogItems(Object.keys(featured).flatMap(path => ['Photo montage', 'Short film'].includes(featured[path].edit)
+      ? ['/' + path + '.webp', '/' + path + '.mp4'] : ['/' + path + '.webp']));
+  }
   const paths = JSON.parse(raw);
   if (!Array.isArray(paths)) throw new Error('Invalid portfolio list.');
   return catalogItems(paths);
@@ -171,7 +188,7 @@ function createViewer() {
     $('video', media)?.pause();
     media.replaceChildren(asset);
     asset.src = item.video || item.src;
-    const label = item.concept ? (item.video ? 'Mood film · AI stills' : 'AI moodboard') : kind;
+    const label = item.edit || kind;
     $('.item-info', viewer).textContent = label + ' · ' + padded(index + 1) + ' / ' + padded(items.length);
     $('h3', viewer).textContent = item.title;
     $$('.viewer-foot button', viewer).forEach(button => { button.disabled = items.length < 2; });
@@ -193,6 +210,7 @@ function createViewer() {
   });
   wireSwipe(viewer, move);
   viewer.addEventListener('close', () => {
+    if (viewer.open) return;
     $('video', media)?.pause();
     media.replaceChildren();
   });
@@ -235,6 +253,7 @@ function createTile(item, onClick) {
   if (item.video) {
     const play = document.createElement('span');
     play.className = 'play';
+    play.setAttribute('aria-hidden', 'true');
     tile.append(play);
   }
   tile.addEventListener('click', onClick);
@@ -261,12 +280,16 @@ async function setupGallery() {
   try {
     collection = await loadWork();
   } catch {
-    $('#gallery-intro').textContent = 'Portfolio temporarily unavailable. Showing an AI-generated moodboard.';
+    $('#gallery-intro').textContent = 'The full collection is temporarily unavailable.';
+    $('#gallery-intro').hidden = false;
+    const photos = $$('img[data-fallback]').map(image => image.getAttribute('src'))
+      .filter(path => path.startsWith('portfolio/')).map(path => '/' + path);
+    collection = catalogItems(photos);
   } finally {
     pending.abort();
   }
   if (!collection.length) {
-    collection = moodboard;
+    $('#gallery-intro').textContent = 'Please contact us for a selection of our work.';
     $('#gallery-intro').hidden = false;
   }
   const matches = (item, key) => key === 'all' || key === item.category || key === (item.video ? 'video' : 'photography');

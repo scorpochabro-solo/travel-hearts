@@ -195,12 +195,17 @@ p { text-wrap: pretty; }
 .scene img { object-position: 70% 50%; scale: 1.04; transition: scale 1.3s var(--ease); }
 .scene.current img { scale: 1; }
 .scene:first-child img { object-position: 79% 52%; }
-.scene:nth-child(2) img { object-position: 82% 55%; }
+.scene.sea img { object-position: 52% 56%; }
+.scene.road img { object-position: 65% 80%; }
 .scene:not(:first-child)::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, #12171068, transparent 26%);
+}
+.scene:is(.sea, .road)::after {
+  background: linear-gradient(180deg, #141a1770, transparent 35%),
+    linear-gradient(90deg, #121c1b86, #17231f81 44%, #161a110d 77%);
 }
 .hero::after, .approach-image::after { content: ""; z-index: -1; pointer-events: none; }
 .hero::after {
@@ -311,9 +316,13 @@ h1 em { font-size: 1.06em; }
   .hero-foot { align-self: end; }
   h1 { font-size: min(13.9vw, 11svh); }
   .scene:first-child img { object-position: 72% 54%; }
-  .scene:nth-child(2) img { object-position: 50% 50%; }
+  .scene.sea img { height: 132%; object-position: 73% 0; }
+  .scene.road img { height: 109%; object-position: 77% 0; }
   .scene:not(:first-child)::after {
     background: linear-gradient(180deg, #13181061, #15191462 54%, transparent 70%);
+  }
+  .scene:is(.sea, .road)::after {
+    background: linear-gradient(180deg, #11171290, #15191389 41%, transparent 69%);
   }
 }
 @media (max-width: 600px) {
@@ -412,6 +421,7 @@ h1 em { font-size: 1.06em; }
 .section-intro > p { max-width: 34ch; padding-bottom: .28em; }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 44px); }
 .columns .frame { aspect-ratio: 4 / 5; }
+.columns article:nth-child(2) .frame img { object-position: 62% 65%; }
 .columns article:last-child .frame img { object-position: 64% center; }
 .columns h3 { margin: .55em 0 .28em; }
 .columns p { max-width: 37ch; font-size: .96em; }
@@ -423,7 +433,8 @@ h1 em { font-size: 1.06em; }
 .service-body { grid-template-columns: .92fr 1fr; gap: 7%; }
 .service-visual { position: relative; aspect-ratio: 1 / 1.04; }
 .service-visual img { position: absolute; inset: 0; object-position: center; }
-.service-visual img:first-child { object-position: 91% center; }
+.service-visual img:first-child { object-position: 50% 66%; }
+.service-visual img:not(:first-child) { object-position: 55% 60%; }
 details { border-bottom: 1px solid var(--line); --indent: clamp(36px, 3.25vw, 64px); }
 details:first-of-type { border-top: 1px solid var(--line); }
 summary {
@@ -528,21 +539,20 @@ details li::before { content: ""; display: inline-block; vertical-align: middle;
 .tile:is(:hover, :focus-visible) .tile-copy { opacity: 1; }
 .tile:has(.play) { cursor: pointer; }
 .play {
-  width: clamp(50px, 4.5vw, 76px);
+  width: clamp(42px, 3.8vw, 60px);
   aspect-ratio: 1;
-  background: #171d1640;
+  background: #11191091;
   border: 1px solid currentColor;
   color: var(--light);
   position: absolute;
-  inset: 0;
-  margin: auto;
+  inset: clamp(12px, 1.35vw, 24px) auto auto clamp(12px, 1.35vw, 24px);
   border-radius: 50%;
   display: grid;
   place-items: center;
   transition: background .28s, scale .36s var(--ease);
 }
 .play::before { content: ""; display: block; margin-left: 9%; width: 24%; height: 28%; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.tile:hover .play { scale: 1.08; background: #171d1677; }
+.tile:hover .play { scale: 1.08; background: #171d16b8; }
 
 
 /* Collaborations and inquiries */
@@ -651,7 +661,6 @@ dialog::backdrop { background: #141711c9; }
   .portraits figcaption { flex-direction: column; align-items: flex-start; gap: 0; }
   .portraits figcaption span { font-size: .85em; }
   .service-visual { height: 100%; aspect-ratio: auto; }
-  .service-visual img:first-child { object-position: 86% center; }
   .formats { gap: 22px; }
   .footer-main { flex-wrap: wrap; }
   .viewer-inner { padding-top: 85px; }
@@ -699,7 +708,6 @@ dialog::backdrop { background: #141711c9; }
   .columns p { font-size: 1rem; max-width: 47ch; }
   .service-body { gap: 28px; }
   .service-visual { height: auto; aspect-ratio: 1.24; }
-  .service-visual img:first-child { object-position: 98% center; }
   summary { padding-block: 21px; }
   summary h3 { margin: 0; }
   summary .icon { width: 20px; height: 20px; }
