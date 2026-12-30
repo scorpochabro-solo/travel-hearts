@@ -21,7 +21,7 @@ function wireSwipe(element, move) {
 
 function setupCover() {
   const covers = $$('.scene');
-  const descriptions = ['Striped parasols by the ocean', 'On deck overlooking a bay', 'A bedroom with a sea view', 'A coastal drive in a white convertible'];
+  const descriptions = ['A walk above the valley', 'On deck overlooking a bay', 'A hotel room overlooking the hills', 'A coastal drive in a white convertible'];
   const controls = $('.slider-controls');
   let current = 0;
   function change(step) {
@@ -89,7 +89,7 @@ const team = [
   { src: 'assets/images/duo.webp', title: 'Olá from Portugal!', alt: 'Polina and Anna together on a Portuguese street' },
   { src: 'assets/images/walk.webp', title: 'Winter walks', alt: 'The two creators in matching coats and knit hats' },
   { src: 'assets/images/cinema.webp', title: 'Open-air cinema', alt: 'The two friends sitting in red deckchairs with headphones' },
-  { src: 'assets/images/street.webp', title: 'A day in town', alt: 'Polina and Anna smiling in front of colourful tiled houses' },
+  { src: 'assets/images/drive.webp', title: 'On the road', alt: 'Polina and Anna smiling together in a car before a trip' },
 ];
 
 
@@ -102,6 +102,12 @@ $$('.services details').forEach((panel, index) => {
 
 // New uploads use their filenames by default. These stories have custom crops and descriptions.
 const featured = {
+  'portfolio/hospitality/00-A-room-with-a-view': { alt: 'An evening reading light beside a bed and a table set by the hotel window', position: '52% 55%' },
+  'portfolio/hospitality/00-A-vineyard-escape': { alt: 'A guest in a white robe beside the outdoor pool overlooking the vines', position: '52% 60%', filmLabel: 'UGC film · 1 min' },
+  'portfolio/lifestyle/00-Among-the-roses': { alt: 'A guest with a glass of sparkling wine and a strawberry in a sunny rose garden', position: '50% 44%' },
+  'portfolio/hospitality/00-Art-in-the-atrium': { alt: 'A suspended sculpture above sage green sofas in the hotel atrium', position: '47% 54%' },
+  'portfolio/hospitality/00-Before-breakfast': { alt: 'A guest in a robe walking past the terrace garden towards the vineyards', position: '59% 79%' },
+  'portfolio/hospitality/00-Fresh-from-the-kitchen': { alt: 'A chef in a white shirt and apron presenting a freshly plated dish', position: '50% 62%' },
   'portfolio/travel/01-A-stop-above-the-bay': { alt: 'A traveller in red beside a white convertible overlooking the bay', position: '50% 77%' },
   'portfolio/travel/02-Under-the-arch': { alt: 'A stone arch frames a woman in white beside a green door', position: '50% 69%' },
   'portfolio/lifestyle/03-Time-on-deck': { alt: 'A guest in a red swimsuit looks out over still water from the deck of a yacht', position: '61% 58%' },
@@ -113,13 +119,19 @@ const featured = {
   'portfolio/lifestyle/09-Strawberries-at-sea': { alt: 'A woman eating a strawberry on the bow of a sailing yacht', position: '56% 61%' },
   'portfolio/hospitality/10-On-the-roof-terrace': { alt: 'A diner smiles on a sunny rooftop terrace framed by palms', position: '47% 53%' },
   'portfolio/lifestyle/11-With-the-top-down': { alt: 'A woman in red laughing through the open roof of a convertible', position: '50% 62%' },
-  'portfolio/travel/12-The-coastal-road': { alt: 'A road trip from a mountain retreat to the water', position: '50% 60%', edit: 'Photo montage' },
+  'portfolio/travel/12-The-coastal-road': { alt: 'A road trip from a mountain retreat to the water', position: '50% 60%', filmLabel: 'Photo montage' },
   'portfolio/hospitality/13-Three-hilltop-cabins': { alt: 'Three timber cabins with green roofs above a misty valley', position: '50% 62%' },
   'portfolio/travel/14-Along-the-marina': { alt: 'A woman in white walks past a marina below the mountains', position: '57% 76%' },
-  'portfolio/lifestyle/15-From-town-to-tide': { alt: 'A photo diary from the old town to a sailing yacht', position: '50% 52%', edit: 'Photo montage' },
+  'portfolio/lifestyle/15-From-town-to-tide': { alt: 'A photo diary from the old town to a sailing yacht', position: '50% 52%', filmLabel: 'Photo montage' },
   'portfolio/travel/16-A-walk-in-Japan': { alt: 'A traveller in a flower-embroidered jacket exploring a narrow lane of wooden houses in Japan', position: '50% 56%' },
   'portfolio/hospitality/17-Tea-by-the-window': { alt: 'Tea and a warm pastry with ice cream at a café window overlooking the garden', position: '50% 80%' },
-  'portfolio/travel/18-Maple-light': { alt: 'Sunlight through red maple leaves in a quiet park', position: '50% 27%', edit: 'Short film' },
+  'portfolio/travel/18-Maple-light': { alt: 'Sunlight through red maple leaves in a quiet park', position: '50% 27%', filmLabel: 'Short film' },
+  'portfolio/hospitality/19-Apartment-at-dusk': { alt: 'A warmly lit apartment with a set dining table and a desk by the window', position: '48% 59%' },
+  'portfolio/hospitality/20-A-welcome-glass': { alt: 'A chilled bottle of wine being poured at the table in a hotel room', position: '54% 56%' },
+  'portfolio/travel/21-Above-the-vines': { alt: 'A traveller in a red checked jacket looking across the hillside vineyards', position: '61% 76%' },
+  'portfolio/lifestyle/22-At-the-table': { alt: 'A restaurant dish garnished with fresh herbs against a dark wood backdrop', position: '50% 66%' },
+  'portfolio/travel/23-Through-the-valley': { alt: 'A traveller in a hat walking under a spreading tree above the river', position: '60% 83%' },
+  'portfolio/travel/24-Sunset-over-the-bay': { alt: 'The last light of day reflected between mountains across the bay', position: '50% 51%' },
 };
 
 // GitHub Pages builds the file list from the three portfolio folders at publish time.
@@ -148,7 +160,7 @@ async function loadWork() {
   if (!response.ok) throw new Error('Cannot load the portfolio.');
   const raw = await response.text();
   if (raw.startsWith('---') && ['localhost', '127.0.0.1'].includes(location.hostname)) {
-    return catalogItems(Object.keys(featured).flatMap(path => ['Photo montage', 'Short film'].includes(featured[path].edit)
+    return catalogItems(Object.keys(featured).flatMap(path => featured[path].filmLabel
       ? ['/' + path + '.webp', '/' + path + '.mp4'] : ['/' + path + '.webp']));
   }
   const paths = JSON.parse(raw);
@@ -174,6 +186,7 @@ function createViewer() {
     if (item.video) {
       asset.controls = true;
       asset.playsInline = true;
+      asset.muted = true;
       if (item.src) asset.poster = item.src;
       asset.setAttribute('aria-label', item.title);
       if (item.captions) {
@@ -188,7 +201,7 @@ function createViewer() {
     $('video', media)?.pause();
     media.replaceChildren(asset);
     asset.src = item.video || item.src;
-    const label = item.edit || kind;
+    const label = (item.video ? item.filmLabel : item.edit) || kind;
     $('.item-info', viewer).textContent = label + ' · ' + padded(index + 1) + ' / ' + padded(items.length);
     $('h3', viewer).textContent = item.title;
     $$('.viewer-foot button', viewer).forEach(button => { button.disabled = items.length < 2; });
@@ -292,14 +305,35 @@ async function setupGallery() {
     $('#gallery-intro').textContent = 'Please contact us for a selection of our work.';
     $('#gallery-intro').hidden = false;
   }
+  const films = collection.filter(item => item.video);
+  const stay = films.findIndex(item => item.base === '00-A-vineyard-escape' && item.category === 'hospitality');
+  if (stay !== -1) {
+    const watch = $('#watch-stay');
+    watch.hidden = false;
+    watch.addEventListener('click', () => open(films, stay, 'Visual stories'));
+  }
+
+  const showAll = $('#show-all');
+  const previewSize = 12;
+  let expanded = collection.length <= previewSize;
   const matches = (item, key) => key === 'all' || key === item.category || key === (item.video ? 'video' : 'photography');
   function render(key) {
     const selected = collection.filter(item => matches(item, key));
+    const preview = !expanded && key === 'all';
+    const visible = preview ? selected.slice(0, previewSize) : selected;
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === key));
-    $('#result-count').textContent = selected.length + (selected.length === 1 ? ' story' : ' stories');
-    grid.replaceChildren(...selected.map((item, index) =>
+    showAll.hidden = !preview;
+    showAll.textContent = `View all ${collection.length} stories`;
+    $('#result-count').textContent = preview ? `${visible.length} of ${selected.length} stories`
+      : selected.length + (selected.length === 1 ? ' story' : ' stories');
+    grid.replaceChildren(...visible.map((item, index) =>
       createTile(item, () => open(selected, index, 'Visual stories'))));
   }
+  showAll.addEventListener('click', () => {
+    expanded = true;
+    render('all');
+    grid.children[previewSize].focus();
+  });
   filters.forEach(button => {
     button.hidden = !collection.some(item => matches(item, button.dataset.filter));
     button.addEventListener('click', () => render(button.dataset.filter));
