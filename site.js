@@ -107,7 +107,7 @@ const featured = {
   'portfolio/lifestyle/00-Among-the-roses': { alt: 'A guest with a glass of sparkling wine and a strawberry in a sunny rose garden', position: '50% 44%' },
   'portfolio/hospitality/00-Art-in-the-atrium': { alt: 'A suspended sculpture above sage green sofas in the hotel atrium', position: '47% 54%' },
   'portfolio/hospitality/00-Before-breakfast': { alt: 'A guest in a robe walking past the terrace garden towards the vineyards', position: '59% 79%' },
-  'portfolio/hospitality/00-Fresh-from-the-kitchen': { alt: 'A chef in a white shirt and apron presenting a freshly plated dish', position: '50% 62%' },
+  'portfolio/hospitality/00-Dinner-at-the-hotel': { alt: 'Dinner on a speckled plate beside a wine glass in the softly lit hotel restaurant', position: '50% 79%' },
   'portfolio/travel/01-A-stop-above-the-bay': { alt: 'A traveller in red beside a white convertible overlooking the bay', position: '50% 77%' },
   'portfolio/travel/02-Under-the-arch': { alt: 'A stone arch frames a woman in white beside a green door', position: '50% 69%' },
   'portfolio/lifestyle/03-Time-on-deck': { alt: 'A guest in a red swimsuit looks out over still water from the deck of a yacht', position: '61% 58%' },
@@ -129,7 +129,7 @@ const featured = {
   'portfolio/hospitality/19-Apartment-at-dusk': { alt: 'A warmly lit apartment with a set dining table and a desk by the window', position: '48% 59%' },
   'portfolio/hospitality/20-A-welcome-glass': { alt: 'A chilled bottle of wine being poured at the table in a hotel room', position: '54% 56%' },
   'portfolio/travel/21-Above-the-vines': { alt: 'A traveller in a red checked jacket looking across the hillside vineyards', position: '61% 76%' },
-  'portfolio/lifestyle/22-At-the-table': { alt: 'A restaurant dish garnished with fresh herbs against a dark wood backdrop', position: '50% 66%' },
+  'portfolio/lifestyle/22-The-first-course': { alt: 'Two small starters with cucumber and microgreens served on a slate board', position: '50% 64%' },
   'portfolio/travel/23-Through-the-valley': { alt: 'A traveller in a hat walking under a spreading tree above the river', position: '60% 83%' },
   'portfolio/travel/24-Sunset-over-the-bay': { alt: 'The last light of day reflected between mountains across the bay', position: '50% 51%' },
 };
